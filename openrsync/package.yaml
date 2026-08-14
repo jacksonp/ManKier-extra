@@ -1,0 +1,6 @@
+Name: openrsync
+Version: 8235c68
+URL: https://github.com/kristapsdz/openrsync/
+Summary: BSD-licensed implementation of rsync
+Description: The openrsync utility synchronises files in the destination
+  directory with one or more source files.
