@@ -1,0 +1,350 @@
+.TH NODECODE 1 "December 2026" "nodecode 0.1.23" "User Commands"
+.SH NAME
+nodecode \- live Common Lisp coding agent CLI
+.SH SYNOPSIS
+.B nodecode
+[\fB\-p\fR \fINAME\fR]
+[\fICOMMAND\fR]
+[\fIOPTIONS\fR]
+[\fB@\fIFILE\fR...]
+[\fB\-\-\fR \fIPROMPT\fR...]
+.SH DESCRIPTION
+.B nodecode
+is an open-source (MIT) coding agent command-line interface built as a live Common Lisp image.
+With no command,
+.B nodecode
+opens the interactive terminal shell on the active home's organism, starting the organism first when none is running.
+.PP
+Passing
+.B \-\-model
+\fIM\fR
+.B \-\-
+\fIPROMPT\fR
+opens a fresh session running on model \fIM\fR with \fIPROMPT\fR sent as the first turn.
+Arguments prefixed with
+.B @
+attach text or image files to that prompt, and text piped on standard input leads it.
+.PP
+Definitions evaluated in a session persist across restarts in sealed generations that can be inspected, snapshotted, or rolled back.
+Multiple isolated homes can be managed as named profiles, and headless organisms can run as background gateways or speak JSON-line RPC and the Agent Client Protocol (ACP).
+.PP
+Installation instructions for Linux, macOS, and Windows are maintained at
+.UR https://nodecode.ai/docs/install
+the Nodecode installation guide
+.UE .
+.SH COMMANDS
+.TP
+\fBserve\fR [\fB\-\-store\fR \fIPATH\fR]
+Run this home's organism headless as a local gateway with no interactive shell.
+.TP
+\fBlogin\fR
+Sign in to a nodecode.ai account to run on hosted API credits, including Cyber v1.
+.TP
+\fBlogout\fR
+Sign this machine out of its nodecode.ai account.
+.TP
+\fBmachine link\fR [\fICODE\fR]
+Link this machine to a nodecode.ai account using a pairing code from its Machines page.
+.TP
+\fBsetup\fR
+Open the guided setup wizard on the first frame.
+.TP
+\fBimport\fR [\fIWORLD\fR] [\fB\-\-source\fR \fIPATH\fR] [\fB\-\-only\fR \fIKINDS\fR] [\fB\-\-dry\-run\fR] [\fB\-\-overwrite\fR] [\fB\-\-keep\-running\fR] [\fB\-\-yes\fR]
+Read another coding agent's home into this one.
+Runs as a preview until
+.B \-\-yes
+is supplied.
+.TP
+\fBadd\fR \fBnc://\fINAME\fR [\fB\-\-yes\fR] [\fB\-\-wait\fR \fISECONDS\fR]
+Install a cell from the hub, or one bundled with this release, and enable it.
+.TP
+\fBprofile\fR [\fIVERB\fR] [\fIARGUMENTS\fR]
+List, create, use, delete, export, import, and install isolated profiles.
+Exports omit
+.I auth.json
+and
+.I secrets/
+by default.
+.TP
+\fBgateway\fR [\fIVERB\fR]
+Manage the OS-supervised background gateway for this home's organism (systemd user unit on Linux, launchd on macOS).
+.TP
+\fBupdate\fR [\fIVERSION\fR] [\fB\-\-check\fR]
+Move this home's organism to the latest release or to \fIVERSION\fR.
+Use
+.B \-\-check
+to query available updates without installing.
+.TP
+\fBgenerations\fR
+List the sealed generations of this home's organism.
+.TP
+\fBrollback\fR \fIN\fR
+Restore this home's organism to sealed generation \fIN\fR.
+.TP
+\fBsnapshot\fR [\fINAME\fR]
+Freeze this home's running organism whole, including runtime state and values.
+.TP
+\fBsnapshots\fR [\fIVERB\fR]
+List snapshots for this home and switch between them.
+.TP
+\fBweb\fR [\fB\-\-print\fR]
+Open this home's organism in a browser tab, or print the local URL with
+.B \-\-print
+without launching a browser.
+.TP
+\fBresume\fR [\fISESSION\-ID\fR] [\fB\-\-store\fR \fIPATH\fR]
+Open the shell on \fISESSION\-ID\fR, or open the interactive session picker when omitted.
+Requires a controlling terminal.
+.TP
+\fBrpc\fR [\fISESSION\-ID\fR [\fB\-\-cursor\fR \fIN\fR]] [\fB\-\-store\fR \fIPATH\fR | \fB\-\-ephemeral\fR]
+Drive this home's organism programmatically using newline-delimited JSON on standard input and output.
+.TP
+\fBacp\fR [\fB\-\-store\fR \fIPATH\fR | \fB\-\-ephemeral\fR]
+Run this home's organism as an Agent Client Protocol (ACP) server for editors such as Zed or JetBrains IDEs.
+.TP
+\fBhelp\fR [\fICOMMAND\fR]
+Display summary help, or detailed help for one \fICOMMAND\fR.
+.SH OPTIONS
+.TP
+\fB\-p\fR, \fB\-\-profile\fR \fINAME\fR
+Run profile \fINAME\fR with its own home, store, cells, and organism.
+Profile names allow lowercase ASCII letters, digits, underscores, and hyphens (maximum 64 characters).
+.TP
+\fB\-c\fR, \fB\-\-continue\fR
+Open the shell on the newest session begun in the current directory, or start a fresh session when none exists.
+.TP
+\fB\-\-store\fR \fIPATH\fR
+Run against the organism store at \fIPATH\fR.
+Cannot be combined with
+.B \-\-ephemeral
+in the same invocation.
+.TP
+\fB\-\-ephemeral\fR
+Run on a temporary throwaway store created under
+.B TMPDIR
+for the lifetime of this process.
+.TP
+\fB\-\-pristine\fR
+Boot generation 0 using the binary alone without loading the home directory.
+.TP
+\fB\-\-provider\fR \fIP\fR
+Open the shell's fresh session on provider \fIP\fR.
+.TP
+\fB\-\-model\fR \fIM\fR
+Open the shell's fresh session on model \fIM\fR using the form [\fIPROVIDER\fR/]\fIMODEL\fR[:\fIEFFORT\fR].
+.TP
+\fB\-\-effort\fR \fIE\fR
+Set reasoning effort for the fresh session (\fBoff\fR, \fBminimal\fR, \fBlow\fR, \fBmedium\fR, \fBhigh\fR, \fBxhigh\fR, or \fBmax\fR).
+.TP
+\fB@\fIFILE\fR...
+Attach one or more text or image files to the shell's first prompt.
+.TP
+\fB\-\-prompt\-file\fR \fIFILE\fR
+Send the contents of \fIFILE\fR as the shell's first prompt.
+.TP
+\fB\-\-\fR \fIPROMPT\fR...
+Send every word after
+.B \-\-
+as the shell's first prompt.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Display command usage and exit 0.
+.TP
+\fB\-\-version\fR
+Display the version and build commit hash and exit 0.
+.SH ENVIRONMENT
+.TP
+.B NODECODE_HOME
+Override the Nodecode home directory holding configuration, store, and cells.
+Defaults to
+.IR ~/.nodecode/ .
+Precedence order is
+.BR \-p / \-\-profile ,
+.BR NODECODE_HOME ,
+.IR ~/.nodecode/active\-profile ,
+then
+.IR ~/.nodecode/ .
+.TP
+.B NODECODE_PROVIDER
+Default provider identifier, overriding
+.I general.default_model
+in
+.IR config.jsonc .
+.TP
+.B NODECODE_MODEL
+Default model identifier, overriding
+.I general.default_model
+in
+.IR config.jsonc .
+.TP
+.B NODECODE_ENDPOINT
+Full API endpoint URL, overriding provider
+.I base_url
+settings.
+.TP
+.B NODECODE_API_KEY
+API key overriding provider configuration.
+A leading
+.B !
+executes the remainder as a shell command to obtain the key.
+.TP
+.B NODECODE_REASONING_EFFORT
+Default reasoning effort level (\fBoff\fR, \fBminimal\fR, \fBlow\fR, \fBmedium\fR, \fBhigh\fR, \fBxhigh\fR, or \fBmax\fR).
+.TP
+.B NODECODE_TEMPERATURE
+Sampling temperature as a floating-point number.
+.TP
+.B NODECODE_TOP_P
+Nucleus sampling threshold as a floating-point number.
+.TP
+.B NODECODE_MAX_TOKENS
+Maximum output tokens as an integer.
+.TP
+.B NODECODE_TOOL_CHOICE
+Tool selection policy (\fBauto\fR, \fBnone\fR, or \fBrequired\fR).
+.TP
+.B NODECODE_CONTEXT_TOKENS
+Override the model context window in tokens.
+.TP
+.B NODECODE_MODELS_CATALOG
+Path to the cached models.dev catalog JSON.
+Defaults to
+.IR ~/.cache/nodecode/models.dev/api.json .
+.TP
+.B NODECODE_SESSION_ID
+Set automatically by
+.B nodecode
+for child shell commands run inside a session turn.
+.TP
+.BR OPENAI_API_KEY ", " ANTHROPIC_API_KEY ", " GOOGLE_API_KEY ", " OLLAMA_HOST
+Fallback provider credentials and local Ollama host address read when not set in
+.I auth.json
+or
+.IR config.jsonc .
+.TP
+.BR XDG_CONFIG_HOME ", " XDG_CACHE_HOME ", " TMPDIR ", " NO_COLOR
+Standard directory and terminal color settings honored by the binary and background gateway.
+.SH FILES
+.TP
+.I ~/.nodecode/config.jsonc
+Primary JSONC configuration file for models, providers, channels, and behavior.
+.TP
+.I ~/.nodecode/auth.json
+Mode 0600 file storing provider credentials and nodecode.ai API keys.
+.TP
+.I ~/.nodecode/AGENTS.md
+Persistent operator instructions loaded into every session.
+.TP
+.I ~/.nodecode/SOUL.md
+Persona instructions for connected channel bots.
+.TP
+.I ~/.nodecode/cells/
+Installed cells, local layer definitions, and memory skills.
+.TP
+.I ~/.nodecode/profiles/<name>/
+Per-profile home directories using the same layout as
+.IR ~/.nodecode/ .
+.TP
+.I ~/.local/share/nodecode/
+Versioned binary installations created by the Linux and macOS installer, symlinked into
+.IR ~/.local/bin/nodecode .
+.SH EXIT STATUS
+.TP
+.B 0
+Success, including
+.B help
+and
+.BR \-\-version .
+.TP
+.B 1
+Runtime error, or a refused
+.BR add ,
+.BR update ,
+.BR web ,
+.BR profile ,
+or
+.B gateway
+request.
+.TP
+.B 2
+Invalid command line, conflicting flags, or missing controlling terminal for an interactive command.
+.TP
+.B 130
+Interrupted with Ctrl+C (SIGINT).
+.SH EXAMPLES
+Start or attach to the default interactive shell:
+.PP
+.RS
+.EX
+nodecode
+.EE
+.RE
+.PP
+Run a one-shot prompt against a model with an attached file:
+.PP
+.RS
+.EX
+nodecode \-\-model nodecode\-cyber\-v1 @src/auth.rs \-\- Review auth checks
+.EE
+.RE
+.PP
+Resume the newest session begun in the current directory:
+.PP
+.RS
+.EX
+nodecode \-c
+.EE
+.RE
+.PP
+Run a headless gateway on a dedicated store path:
+.PP
+.RS
+.EX
+nodecode serve \-\-store /var/lib/nodecode/store
+.EE
+.RE
+.PP
+Check for a newer release without installing:
+.PP
+.RS
+.EX
+nodecode update \-\-check
+.EE
+.RE
+.SH REPORTING BUGS
+Report bugs and feature requests at
+.UR https://github.com/nodecode-ai/nodecode/issues
+the Nodecode GitHub issue tracker
+.UE .
+.SH COPYRIGHT
+Copyright (C) 2026 Foresight Labs.
+Licensed under the MIT License.
+.SH SEE ALSO
+.IP \(bu
+.UR https://nodecode.ai/docs/install
+Installation guide
+.UE
+.IP \(bu
+.UR https://nodecode.ai/docs/cli
+Command-line reference
+.UE
+.IP \(bu
+.UR https://nodecode.ai/docs/models
+Models and providers
+.UE
+.IP \(bu
+.UR https://nodecode.ai/cyber
+Cyber v1 overview
+.UE
+.IP \(bu
+.UR https://nodecode.ai/docs/cyber
+Cyber v1 API documentation
+.UE
+.IP \(bu
+.UR https://nodecode.ai/
+Nodecode homepage
+.UE
+.IP \(bu
+.UR https://github.com/nodecode-ai/nodecode
+Source code repository
+.UE

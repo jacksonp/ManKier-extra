@@ -1,0 +1,8 @@
+Name: nodecode
+Version: 0.1.23
+URL: https://nodecode.ai/
+Summary: Live Common Lisp coding agent CLI with persistent sessions, cells, and gateways
+Description: Nodecode is an open-source (MIT) coding agent command-line interface
+  built as a live Common Lisp image. It provides an interactive terminal shell,
+  background gateways, isolated profiles, sealed generations with rollback,
+  extensible cells, JSON-line RPC, and Agent Client Protocol (ACP) integration.
